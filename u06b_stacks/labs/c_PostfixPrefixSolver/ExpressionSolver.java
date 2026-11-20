@@ -18,13 +18,34 @@ public class ExpressionSolver
                a supported operator.
    **/
    private static double calc(double one, double two, String op) {
-   
+      return switch (op) {
+         case "+" -> one + two;
+         case "-" -> one - two;
+         case "*" -> one * two;
+         case "/" -> {
+            if (two == 0) throw new ArithmeticException("Cannot divide by zero");
+            yield one / two;
+         }
+         default -> throw new IllegalArgumentException("Unknown operator: " + op);
+      };
    }
 
    /*** Postfix Evaluator ***/   
    public static double solvePostfix(String expression) {
-   
-      return 0.0;
+      Stack<Double> post = new Stack<>();
+      Scanner scan = new Scanner(expression);
+      while (scan.hasNext()) {
+         while (scan.hasNextDouble()) {
+            post.push(scan.nextDouble());
+         }
+         double two = post.pop();
+         double one = post.pop();
+         double calculations = calc(one, two, scan.next());
+         post.push(calculations);
+      }
+      
+      
+      return post.pop();
    } 
         
    /*** Prefix Evaluator ***/   
@@ -44,4 +65,5 @@ public class ExpressionSolver
          return false;
       }
    }
+   
 }

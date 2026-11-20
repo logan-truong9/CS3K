@@ -29,6 +29,8 @@ public class Lab08c
       
       out.println(fam);
       
-      out.
+      out.println("Dot is related to " + fam.getRelatives("Dot") + "\n");
+      
+      
 	}
 }
